@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed Group</title>
+<meta name="description" content="اختار المنصة والمدة ونوع الاشتراك، وابعت طلبك على واتساب.">
+<meta name="theme-color" content="#0e5f52">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmed Group">
+<meta property="og:description" content="اختار المنصة والمدة ونوع الاشتراك، وابعت طلبك على واتساب.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ahmed Group">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7c66'/%3E%3Cpath d='M20 42V26l12 8 12-8v16' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#e6ebf1; --brand:#0e7c66; --brand-d:#0a5f4f;
+  --bg:#f3f6f8; --card:#ffffff; --warn-bg:#fff4d6; --warn-ink:#7a4b00; --err:#c0281f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Noto Naskh Arabic",Roboto,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.65; font-size:17px;
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 34px}
+
+/* ---------- الهيدر ---------- */
+.hero{
+  background:linear-gradient(160deg,#0e5f52 0%,#12a08a 100%);
+  color:#fff; border-radius:0 0 22px 22px;
+  padding:24px 18px 22px; margin:0 -14px 16px;
+}
+.brand{font-size:22px;font-weight:900;margin:0 0 2px;letter-spacing:.2px}
+
+/* ---------- خطوات ---------- */
+
+/* ---------- العناوين ---------- */
+h2.sec{font-size:17px;margin:20px 0 10px;font-weight:800}
+h2.sec:first-of-type{margin-top:0}
+
+/* ---------- المنصات ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plat{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px 10px;text-align:center;cursor:pointer;font-family:inherit;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.plat:active{transform:scale(.99)}
+.plat .ico{font-size:24px;line-height:1}
+.plat .nm{font-size:15px;font-weight:800}
+.plat.sel{border-color:var(--brand);box-shadow:0 0 0 2px rgba(14,124,102,.18);background:#f3fbf8}
+
+/* ---------- الاختيارات ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  background:var(--card);border:1px solid #cfd8e3;border-radius:999px;
+  padding:11px 18px;font-size:16px;font-weight:700;font-family:inherit;
+  color:var(--ink);cursor:pointer;
+}
+.chip.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- السعر + الفورم ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);margin-top:14px;
+}
+.summary{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 4px}
+.sumname{font-size:16px;font-weight:800;margin:0}
+.summeta{font-size:14px;color:var(--muted);margin:2px 0 0}
+.sumprice{white-space:nowrap;text-align:center;line-height:1.1}
+.sumprice b{font-size:24px;font-weight:800;display:block}
+.sumprice span{font-size:12.5px;color:var(--muted)}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input{
+  display:block;width:100%;font-family:inherit;font-size:17px;color:var(--ink);
+  background:#f8fafc;border:1px solid #cfd8e3;border-radius:12px;
+  padding:13px 14px;
+}
+input:focus{outline:2px solid rgba(14,124,102,.35);border-color:var(--brand);background:#fff}
+input[dir="ltr"]{text-align:right}
+.err{color:var(--err);font-size:14px;font-weight:700;margin:10px 0 0}
+.btn{
+  display:block;width:100%;text-align:center;border:0;border-radius:13px;
+  padding:14px 16px;font-size:17px;font-weight:800;font-family:inherit;
+  background:#128c7e;color:#fff;cursor:pointer;text-decoration:none;
+  -webkit-appearance:none;margin-top:14px;
+}
+.btn:active{background:#0b6b60}
+.fallback{display:none;text-align:center;font-size:14px;margin:10px 0 0}
+.fallback a{color:var(--brand);font-weight:700}
+
+/* ---------- الفوتر ---------- */
+footer{margin-top:26px;text-align:center;font-size:14px;color:var(--muted)}
+footer a{color:var(--brand);font-weight:700;text-decoration:none;direction:ltr;display:inline-block}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="brand" id="brand"></p>
+  </header>
+
+  <h2 class="sec">المنصة</h2>
+  <div class="grid" id="platforms"></div>
+
+  <div id="stepDur" hidden>
+    <h2 class="sec">المدة</h2>
+    <div class="chips" id="durations"></div>
+  </div>
+
+  <div id="stepType" hidden>
+    <h2 class="sec">النوع</h2>
+    <div class="chips" id="types"></div>
+  </div>
+
+  <section id="order" hidden>
+    <div class="card">
+      <div class="summary">
+        <div>
+          <p class="sumname" id="sumname"></p>
+          <p class="summeta" id="summeta"></p>
+        </div>
+        <div class="sumprice">
+          <b id="sumprice"></b>
+          <span>ج.م</span>
+        </div>
+      </div>
+      <label for="fname">اسمك</label>
+      <input id="fname" name="name" type="text" autocomplete="name" maxlength="40">
+      <label for="fphone">رقم واتساب</label>
+      <input id="fphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="16">
+      <p class="err" id="err" hidden></p>
+      <a class="btn" id="send" href="#">ابعت الطلب على واتساب</a>
+      <p class="fallback" id="fallback">لو واتساب مفتحش لوحده، <a id="fallbackLink" href="#">دوس هنا</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <a id="footwa" href="#">كلمني على واتساب</a>
+  </footer>
+
+</div>
+
+<script>
+/* =========================================================
+   الإعدادات: عدّل من هنا وبس
+   ========================================================= */
+var SHOP = {
+  // اسم المتجر (بيظهر فوق وفي عنوان الصفحة)
+  name: "Ahmed Group",
+
+  // رقم واتساب بصيغة دولية من غير + ومن غير أصفار
+  whatsapp: "201275576645"
+};
+
+/* =========================================================
+   جدول الأسعار: ده المكان الوحيد اللي بيتعدل
+   ---------------------------------------------------------
+   كل منصة: id, name, icon, و prices.
+   prices مفاتيحها المدة بالشهور: 1 = شهر، 3 = 3 شهور، 12 = سنة.
+   جوه كل مدة: single (فردي) و family (عائلي).
+   أي مدة أو نوع مش موجود = امسحه أو خليه null، ومش هيظهر للعميل خالص.
+   السعر بالجنيه.
+   ========================================================= */
+var CATALOG = [
+  { id: "spotify", name: "Spotify", icon: "🎵",
+    prices: {
+      1:  { single: 100,  family: 180 },
+      3:  { single: 270,  family: 500 },
+      6:  { single: 520,  family: 980 },
+      12: { single: 1000, family: 1800 }
+    } },
+
+  { id: "anghami", name: "Anghami", icon: "🎧",
+    prices: {
+      1:  { single: 60,  family: null },
+      3:  { single: 170, family: null },
+      6:  { single: 330, family: null },
+      12: { single: 600, family: null }
+    } },
+
+  { id: "youtube", name: "YouTube Premium", icon: "▶️",
+    prices: {
+      1:  { single: 150, family: 300 },
+      6:  { single: 800,  family: 1550 },
+      12: { single: 1500, family: 2900 }
+    } },
+
+  { id: "gemini", name: "Gemini", icon: "🤖",
+    prices: {
+      1:  { single: 200, family: null },
+      12: { single: 2000, family: null }
+    } },
+
+  { id: "netflix", name: "Netflix", icon: "🎬",
+    prices: {
+      1:  { single: 150, family: 260 },
+      3:  { single: 430, family: 750 },
+      6:  { single: 820, family: 1450 }
+    } },
+
+  { id: "shahid", name: "Shahid", icon: "📺",
+    prices: {
+      1:  { single: 90,  family: null },
+      12: { single: 800, family: null }
+    } }
+];
+/* ========================================================= */
+
+var TYPES = { single: "فردي", family: "عائلي" };
+
+var $ = function (id) { return document.getElementById(id); };
+var pick = { platform: null, months: null, type: null };
+
+function money(n) { return Number(n).toLocaleString("en-US"); }
+
+function durationLabel(m) {
+  m = Number(m) || 1;
+  if (m === 1) return "شهر";
+  if (m === 2) return "شهرين";
+  if (m === 6) return "6 شهور";
+  if (m === 12) return "سنة";
+  if (m % 12 === 0) return (m / 12) + " سنة";
+  return m + " شهور";
+}
+
+/* السعر لعنصر معيّن، أو null لو التركيبة مش موجودة */
+function priceOf(platform, months, type) {
+  if (!platform || months == null || !type) return null;
+  var row = platform.prices[months];
+  if (!row) return null;
+  var v = row[type];
+  return (typeof v === "number" && v > 0) ? v : null;
+}
+
+/* المدد المتاحة لمنصة: اللي فيها سعر لفردي أو عائلي */
+function durationsOf(platform) {
+  var out = [];
+  Object.keys(platform.prices).forEach(function (k) {
+    var row = platform.prices[k];
+    if (!row) return;
+    if ((row.single > 0) || (row.family > 0)) out.push(Number(k));
+  });
+  return out.sort(function (a, b) { return a - b; });
+}
+
+/* الأنواع المتاحة لمدة معيّنة */
+function typesOf(platform, months) {
+  var out = [];
+  ["single", "family"].forEach(function (t) {
+    if (priceOf(platform, months, t) !== null) out.push(t);
+  });
+  return out;
+}
+
+function waLink(text) {
+  return "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(text);
+}
+
+function nowCairo() {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(new Date()).replace(/,\s*/, " ");
+  } catch (e) {
+    var d = new Date();
+    var p = function (x) { return (x < 10 ? "0" : "") + x; };
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+}
+
+/* ---------- ١. المنصات ---------- */
+function renderPlatforms() {
+  var box = $("platforms");
+  box.innerHTML = "";
+  CATALOG.forEach(function (pl) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "plat";
+    b.setAttribute("data-id", pl.id);
+
+    var ico = document.createElement("span");
+    ico.className = "ico";
+    ico.textContent = pl.icon || "•";
+    var nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = pl.name;
+
+    b.appendChild(ico);
+    b.appendChild(nm);
+    b.addEventListener("click", function () { pickPlatform(pl.id); });
+    box.appendChild(b);
+  });
+}
+
+function markSelected(containerId, attr, value) {
+  var els = $(containerId).querySelectorAll("[data-" + attr + "]");
+  for (var i = 0; i < els.length; i++) {
+    els[i].classList.toggle("sel", els[i].getAttribute("data-" + attr) === String(value));
+  }
+}
+
+function pickPlatform(id) {
+  var pl = null;
+  CATALOG.forEach(function (x) { if (x.id === id) pl = x; });
+  if (!pl) return;
+
+  pick.platform = pl;
+  pick.months = null;
+  pick.type = null;
+  markSelected("platforms", "id", id);
+
+  renderDurations();
+  $("stepType").hidden = true;
+  $("order").hidden = true;
+  $("stepDur").hidden = false;
+  $("stepDur").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- ٢. المدة ---------- */
+function renderDurations() {
+  var box = $("durations");
+  box.innerHTML = "";
+  durationsOf(pick.platform).forEach(function (m) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("data-months", m);
+    b.textContent = durationLabel(m);
+    b.addEventListener("click", function () { pickDuration(m); });
+    box.appendChild(b);
+  });
+}
+
+function pickDuration(m) {
+  pick.months = m;
+  pick.type = null;
+  markSelected("durations", "months", m);
+
+  var avail = typesOf(pick.platform, m);
+  if (avail.length === 1) {
+    $("stepType").hidden = true;
+    pickType(avail[0]);
+    return;
+  }
+  renderTypes(avail);
+  $("order").hidden = true;
+  $("stepType").hidden = false;
+  $("stepType").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- ٣. فردي / عائلي ---------- */
+function renderTypes(avail) {
+  var box = $("types");
+  box.innerHTML = "";
+  avail.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("data-type", t);
+    b.textContent = TYPES[t];
+    b.addEventListener("click", function () { pickType(t); });
+    box.appendChild(b);
+  });
+}
+
+function pickType(t) {
+  pick.type = t;
+  markSelected("types", "type", t);
+  showOrder();
+}
+
+/* ---------- السعر + الفورم ---------- */
+function showOrder() {
+  var p = priceOf(pick.platform, pick.months, pick.type);
+  if (p === null) { $("order").hidden = true; return; }
+
+  $("sumname").textContent = pick.platform.name + " · " + TYPES[pick.type];
+  $("summeta").textContent = durationLabel(pick.months);
+  $("sumprice").textContent = money(p);
+  $("err").hidden = true;
+  $("fallback").style.display = "none";
+  $("order").hidden = false;
+  updateHref();
+  $("order").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- الرقم ---------- */
+function normPhone(v) {
+  var d = String(v || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
+  if (d.indexOf("00") === 0) d = d.slice(2);
+  if (d.indexOf("20") === 0 && d.length >= 12) d = "0" + d.slice(2);
+  if (/^1[0125]\d{8}$/.test(d)) d = "0" + d;
+  return d;
+}
+function validPhone(p) { return /^01[0125]\d{8}$/.test(p); }
+
+/* ---------- الرسالة ---------- */
+function buildText() {
+  var name = $("fname").value.trim();
+  var phone = normPhone($("fphone").value);
+  return [
+    "طلب اشتراك جديد",
+    "الاسم: " + name,
+    "رقم الواتساب: " + phone,
+    "المنصة: " + pick.platform.name,
+    "المدة: " + durationLabel(pick.months),
+    "النوع: " + TYPES[pick.type],
+    "السعر: " + money(priceOf(pick.platform, pick.months, pick.type)) + " ج.م",
+    "وقت الطلب: " + nowCairo()
+  ].join("\n");
+}
+
+function updateHref() {
+  if (priceOf(pick.platform, pick.months, pick.type) === null) return;
+  var href = waLink(buildText());
+  $("send").setAttribute("href", href);
+  $("fallbackLink").setAttribute("href", href);
+}
+
+function check() {
+  if ($("fname").value.trim().length < 2) return "اكتب اسمك الأول.";
+  if (!validPhone(normPhone($("fphone").value))) return "رقم الواتساب مش صح. اكتبه 11 رقم ويبدأ بـ 01.";
+  return "";
+}
+
+$("send").addEventListener("click", function (e) {
+  if (priceOf(pick.platform, pick.months, pick.type) === null) { e.preventDefault(); return; }
+  var msg = check();
+  if (msg) {
+    e.preventDefault();
+    $("err").textContent = msg;
+    $("err").hidden = false;
+    $("fallback").style.display = "none";
+    return;
+  }
+  updateHref();
+  $("err").hidden = true;
+  $("fallback").style.display = "block";
+});
+
+["fname", "fphone"].forEach(function (id) {
+  $(id).addEventListener("input", function () {
+    $("err").hidden = true;
+    updateHref();
+  });
+});
+
+/* ---------- تشغيل ---------- */
+$("brand").textContent = SHOP.name;
+document.title = SHOP.name;
+$("footwa").setAttribute("href", waLink("السلام عليكم، عندي سؤال عن الاشتراكات."));
+renderPlatforms();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
