@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ahmed Group | اشتراكات رقمية</title>
-<meta name="description" content="اختار المنصة والمدة ونوع الاشتراك، وابعت طلبك على واتساب. أسعار بالجنيه المصري.">
+<meta name="description" content="اختار المنصة والمدة ونوع الاشتراك، وابعت طلبك على واتساب.">
 <meta name="theme-color" content="#0e5f52">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ahmed Group | اشتراكات رقمية">
@@ -135,9 +135,9 @@ footer a{color:var(--brand);font-weight:700;text-decoration:none;direction:ltr;d
         </div>
       </div>
       <label for="fname">اسمك</label>
-      <input id="fname" name="name" type="text" autocomplete="name" placeholder="مثال: محمد أحمد" maxlength="40">
+      <input id="fname" name="name" type="text" autocomplete="name" maxlength="40">
       <label for="fphone">رقم واتساب</label>
-      <input id="fphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" maxlength="16">
+      <input id="fphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="16">
       <p class="err" id="err" hidden></p>
       <a class="btn" id="send" href="#">ابعت الطلب على واتساب</a>
       <p class="fallback" id="fallback">لو واتساب مفتحش لوحده، <a id="fallbackLink" href="#">دوس هنا</a>.</p>
@@ -430,7 +430,7 @@ function updateHref() {
 
 function check() {
   if ($("fname").value.trim().length < 2) return "اكتب اسمك الأول.";
-  if (!validPhone(normPhone($("fphone").value))) return "رقم الواتساب مش صح. اكتبه بالشكل ده: 01xxxxxxxxx";
+  if (!validPhone(normPhone($("fphone").value))) return "رقم الواتساب مش صح. اكتبه 11 رقم ويبدأ بـ 01.";
   return "";
 }
 
